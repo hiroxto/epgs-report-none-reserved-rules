@@ -1,7 +1,7 @@
 # epgs-report-none-reserved-rules
 
 EPGStation の 1 件も予約がない予約ルールをSlackに通知するスクリプト。
-有効なルールかつ，予約が 0 件のルールを抽出し，Slackに投稿する。
+有効なルールかつ，予約が 0 件のルールのうち，.env の `EXCLUDE_RULE_IDS` で除外していないルールを抽出し，Slackに投稿する。
 
 ## 設定
 
