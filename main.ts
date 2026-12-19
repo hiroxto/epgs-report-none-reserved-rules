@@ -1,6 +1,7 @@
 import assert from 'node:assert';
 import { WebClient } from '@slack/web-api';
 import * as dotenv from 'dotenv';
+import { isEnded, isExcluded, parseExcludeRules, toJapanDateString } from './exclude-rules';
 
 interface EPGStationRulesResponse {
     rules: EPGStationRuleResponse[];
@@ -40,7 +41,6 @@ const SLACK_BOT_NAME = Bun.env.SLACK_BOT_NAME;
 const REPORT_TITLE = Bun.env.REPORT_TITLE;
 const DEFAULT_EMPTY_VALUE = Bun.env.DEFAULT_EMPTY_VALUE;
 const ATTACHMENT_COLOR = Bun.env.ATTACHMENT_COLOR;
-const EXCLUDE_RULE_IDS = Bun.env.EXCLUDE_RULE_IDS;
 
 // undefined の場合はエラーにする
 assert(
@@ -50,28 +50,11 @@ assert(
         typeof SLACK_BOT_NAME === 'string' &&
         typeof REPORT_TITLE === 'string' &&
         typeof DEFAULT_EMPTY_VALUE === 'string' &&
-        typeof ATTACHMENT_COLOR === 'string' &&
-        typeof EXCLUDE_RULE_IDS === 'string',
+        typeof ATTACHMENT_COLOR === 'string',
 );
 
-/**
- * カンマ区切りのルールIDを解析する
- * 例: "1, 2,3" は Set {1, 2, 3} を返す。空文字列は空の Set を返す
- */
-const parseRuleIds = (value: string) => {
-    const ids = value
-        .split(',')
-        .map(id => id.trim())
-        .filter(id => id !== '');
-
-    for (const id of ids) {
-        assert(/^\d+$/.test(id), `EXCLUDE_RULE_IDS に数値でないルールIDが含まれています: ${id}`);
-    }
-
-    return new Set(ids.map(Number));
-};
-
-const excludeRuleIds = parseRuleIds(EXCLUDE_RULE_IDS);
+const excludeRules = parseExcludeRules(await Bun.file('exclude-rules.yaml').text());
+const today = toJapanDateString(new Date());
 
 /**
  * 予約ルールを全件取得する
@@ -103,7 +86,10 @@ try {
     const rules = await fetchAllRules();
 
     // 有効なルールかつ，予約が 0 件のルールのうち，除外対象でないルールを抽出する
-    const noneReservedRules = rules.filter(rule => rule.enable && rule.reservesCount === 0 && !excludeRuleIds.has(rule.id));
+    const noneReservedRules = rules.filter(rule => {
+        const excludeRule = excludeRules.get(rule.id);
+        return rule.enable && rule.reservesCount === 0 && !(excludeRule && isExcluded(excludeRule, today));
+    });
 
     // 全てのルールに予約がある場合は終了する
     if (noneReservedRules.length === 0) {
@@ -113,7 +99,13 @@ try {
 
     // 予約が 0 件のルールがある場合は Slack に通知する
     console.info(`予約のないルール件数: ${noneReservedRules.length}件`);
-    const rulesText = noneReservedRules.map(rule => `ルールID: ${rule.id}, キーワード: ${rule.keyword}, 除外キーワード: ${rule.ignoreKeyword}`).join('\n');
+    const rulesText = noneReservedRules
+        .map(rule => {
+            const excludeRule = excludeRules.get(rule.id);
+            const endedLabel = excludeRule && isEnded(excludeRule, today) ? '【放送終了】' : '';
+            return `${endedLabel}ルールID: ${rule.id}, キーワード: ${rule.keyword}, 除外キーワード: ${rule.ignoreKeyword}`;
+        })
+        .join('\n');
 
     const slackClient = new WebClient(SLACK_TOKEN);
     await slackClient.chat.postMessage({
