@@ -35,7 +35,7 @@ rules:
         ['startDate の値がない', 'rules: [{ id: 20, startDate: }]', 'startDate は YYYY-MM-DD'],
         ['endDate が実在しない日付', 'rules: [{ id: 20, endDate: 2027-02-30 }]', 'endDate は YYYY-MM-DD'],
         ['endDate が startDate より前', 'rules: [{ id: 20, startDate: 2027-01-02, endDate: 2027-01-01 }]', 'startDate より前'],
-    ])('%s場合はエラーにする', (_, yaml, message) => {
+    ])('エラーにする: %s', (_, yaml, message) => {
         expect(() => parseExcludeRules(yaml)).toThrow(message);
     });
 });
