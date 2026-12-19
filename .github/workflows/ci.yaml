@@ -28,5 +28,8 @@ jobs:
       - name: Run type check
         run: bunx tsc --noEmit
 
+      - name: Run test
+        run: bun test
+
       - name: Run biome check
         run: bunx biome check
