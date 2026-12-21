@@ -2,8 +2,12 @@
     "name": "epgs-report-none-reserved-rules",
     "module": "main.ts",
     "type": "module",
+    "scripts": {
+        "mock": "mockoon-cli start --data mocks/epgstation.json mocks/slack.json --log-transaction --disable-log-to-file --disable-admin-api"
+    },
     "devDependencies": {
         "@biomejs/biome": "2.6.7",
+        "@mockoon/cli": "^9.11.0",
         "@types/bun": "latest",
         "typescript": "^7.0.2"
     },
