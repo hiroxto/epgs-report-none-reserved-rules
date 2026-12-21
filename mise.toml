@@ -30,3 +30,7 @@ run = "bun run main.ts"
 [tasks.mock]
 description = "EPGStationとSlackのモックを起動する"
 run = "bun run mock"
+
+[tasks."start:mock"]
+description = "モックを使ってスクリプトを実行する"
+run = "bun --env-file=.env.mock run main.ts"
