@@ -65,10 +65,12 @@ bun test
 EPGStation と Slack の代わりに、[Mockoon](https://mockoon.com/) で作ったモックを使ってスクリプトを実行できる。モックの定義は `mocks` ディレクトリにある。
 
 1. モックを起動する。EPGStation のモックは 3001 番ポート、Slack のモックは 3002 番ポートで待ち受ける。
+
    ```bash
    mise run mock
    ```
 2. 別のターミナルで、モックを使ってスクリプトを実行する。`.env.mock` の設定を読み込み、Slack への投稿をモックに送る。
+
    ```bash
    mise run start:mock
    ```
