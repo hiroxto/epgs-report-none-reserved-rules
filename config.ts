@@ -5,6 +5,7 @@ export interface Config {
     slackToken: string;
     slackChannelId: string;
     slackBotName: string;
+    slackApiUrl?: string;
     reportTitle: string;
     defaultEmptyValue: string;
     attachmentColor: string;
@@ -24,6 +25,7 @@ export const loadConfig = (env: Record<string, string | undefined>): Config => (
     slackToken: getRequiredValue(env, 'SLACK_TOKEN'),
     slackChannelId: getRequiredValue(env, 'SLACK_CHANNEL_ID'),
     slackBotName: getRequiredValue(env, 'SLACK_BOT_NAME'),
+    slackApiUrl: env.SLACK_API_URL,
     reportTitle: getRequiredValue(env, 'REPORT_TITLE'),
     defaultEmptyValue: getRequiredValue(env, 'DEFAULT_EMPTY_VALUE'),
     attachmentColor: getRequiredValue(env, 'ATTACHMENT_COLOR'),

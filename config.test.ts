@@ -18,10 +18,15 @@ describe('loadConfig', () => {
             slackToken: 'xoxb-token',
             slackChannelId: 'C0123456789',
             slackBotName: '通知Bot',
+            slackApiUrl: undefined,
             reportTitle: '予約のない録画ルール通知',
             defaultEmptyValue: '(なし)',
             attachmentColor: '#DC143C',
         });
+    });
+
+    test('SLACK_API_URL を指定すれば読み込む', () => {
+        expect(loadConfig({ ...env, SLACK_API_URL: 'http://localhost:3002/api/' }).slackApiUrl).toBe('http://localhost:3002/api/');
     });
 
     // .env.example では SLACK_TOKEN などを空文字列にしている

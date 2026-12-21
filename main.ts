@@ -19,7 +19,7 @@ try {
         console.info('全ての録画ルールに予約があります。');
     } else {
         console.info(`予約のないルール件数: ${noneReservedRules.length}件`);
-        const slackClient = new WebClient(config.slackToken);
+        const slackClient = new WebClient(config.slackToken, { slackApiUrl: config.slackApiUrl });
         await slackClient.chat.postMessage(
             buildReportMessage({
                 title: config.reportTitle,
