@@ -1,0 +1,77 @@
+{
+  "uuid": "fbad3e7e-d784-4814-9087-2eaf83ba6121",
+  "lastMigration": 33,
+  "name": "Slack",
+  "endpointPrefix": "",
+  "latency": 0,
+  "port": 3002,
+  "hostname": "",
+  "folders": [],
+  "routes": [
+    {
+      "uuid": "795c2db5-65f7-4ba3-9716-c8fbf1dbe13b",
+      "type": "http",
+      "documentation": "メッセージを投稿する",
+      "method": "post",
+      "endpoint": "api/chat.postMessage",
+      "responses": [
+        {
+          "uuid": "013ded50-95bb-45f9-8ba2-7fffc220954f",
+          "body": "{\n  \"ok\": true,\n  \"channel\": \"C0123456789\",\n  \"ts\": \"1798124400.000100\"\n}",
+          "latency": 0,
+          "statusCode": 200,
+          "label": "投稿に成功する",
+          "headers": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [],
+          "rulesOperator": "OR",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": true,
+          "crudKey": "id",
+          "callbacks": []
+        }
+      ],
+      "responseMode": null,
+      "streamingMode": null,
+      "streamingInterval": 0
+    }
+  ],
+  "rootChildren": [
+    {
+      "type": "route",
+      "uuid": "795c2db5-65f7-4ba3-9716-c8fbf1dbe13b"
+    }
+  ],
+  "proxyMode": false,
+  "proxyHost": "",
+  "proxyRemovePrefix": false,
+  "tlsOptions": {
+    "enabled": false,
+    "type": "CERT",
+    "pfxPath": "",
+    "certPath": "",
+    "keyPath": "",
+    "caPath": "",
+    "passphrase": ""
+  },
+  "cors": true,
+  "headers": [
+    {
+      "key": "Content-Type",
+      "value": "application/json"
+    }
+  ],
+  "proxyReqHeaders": [],
+  "proxyResHeaders": [],
+  "data": [],
+  "callbacks": []
+}
