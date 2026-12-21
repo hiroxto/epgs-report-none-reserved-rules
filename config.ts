@@ -8,7 +8,6 @@ export interface Config {
     slackApiUrl?: string;
     reportTitle: string;
     defaultEmptyValue: string;
-    attachmentColor: string;
 }
 
 const getRequiredValue = (env: Record<string, string | undefined>, key: string) => {
@@ -28,5 +27,4 @@ export const loadConfig = (env: Record<string, string | undefined>): Config => (
     slackApiUrl: env.SLACK_API_URL,
     reportTitle: getRequiredValue(env, 'REPORT_TITLE'),
     defaultEmptyValue: getRequiredValue(env, 'DEFAULT_EMPTY_VALUE'),
-    attachmentColor: getRequiredValue(env, 'ATTACHMENT_COLOR'),
 });

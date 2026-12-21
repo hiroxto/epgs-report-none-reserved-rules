@@ -8,7 +8,6 @@ const env = {
     SLACK_BOT_NAME: '通知Bot',
     REPORT_TITLE: '予約のない録画ルール通知',
     DEFAULT_EMPTY_VALUE: '(なし)',
-    ATTACHMENT_COLOR: '#DC143C',
 };
 
 describe('loadConfig', () => {
@@ -21,7 +20,6 @@ describe('loadConfig', () => {
             slackApiUrl: undefined,
             reportTitle: '予約のない録画ルール通知',
             defaultEmptyValue: '(なし)',
-            attachmentColor: '#DC143C',
         });
     });
 
@@ -34,10 +32,7 @@ describe('loadConfig', () => {
         expect(loadConfig({ ...env, SLACK_TOKEN: '' }).slackToken).toBe('');
     });
 
-    test.each(['EPGSTATION_URL', 'SLACK_TOKEN', 'SLACK_CHANNEL_ID', 'SLACK_BOT_NAME', 'REPORT_TITLE', 'DEFAULT_EMPTY_VALUE', 'ATTACHMENT_COLOR'])(
-        '%s がなければエラーにする',
-        key => {
-            expect(() => loadConfig({ ...env, [key]: undefined })).toThrow(`環境変数 ${key} を設定してください`);
-        },
-    );
+    test.each(['EPGSTATION_URL', 'SLACK_TOKEN', 'SLACK_CHANNEL_ID', 'SLACK_BOT_NAME', 'REPORT_TITLE', 'DEFAULT_EMPTY_VALUE'])('%s がなければエラーにする', key => {
+        expect(() => loadConfig({ ...env, [key]: undefined })).toThrow(`環境変数 ${key} を設定してください`);
+    });
 });
