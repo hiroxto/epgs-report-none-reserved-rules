@@ -7,7 +7,7 @@
     },
     "files": {
         "ignoreUnknown": false,
-        "includes": ["**"]
+        "includes": ["**", "!mocks"]
     },
     "formatter": {
         "enabled": true,

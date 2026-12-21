@@ -31,5 +31,13 @@ jobs:
       - name: Run test
         run: bun test
 
+      - name: Run with mock
+        timeout-minutes: 5
+        run: |
+          mise run mock &
+          timeout 60 bash -c 'until curl -s -o /dev/null http://localhost:3001 && curl -s -o /dev/null http://localhost:3002; do sleep 1; done'
+          mise run setup:exclude-rules
+          mise run start:mock
+
       - name: Run biome check
         run: bunx biome check

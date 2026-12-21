@@ -5,7 +5,7 @@ EPGStation の 1 件も予約がない予約ルールをSlackに通知するス�
 
 ## 設定
 
-[mise](https://mise.jdx.dev/) を使い、`mise.toml` で指定した Bun をインストールする。
+[mise](https://mise.jdx.dev/) を使い、`mise.toml` で指定した Bun と Node.js をインストールする。Node.js は、モックを起動する Mockoon CLI の実行に使う。
 
 ```bash
 mise trust
@@ -51,3 +51,40 @@ mise のタスクを使って実行する。
 ```bash
 mise run start
 ```
+
+## テスト
+
+単体テストを実行する。
+
+```bash
+bun test
+```
+
+## モックを使った動作確認
+
+EPGStation と Slack の代わりに、[Mockoon](https://mockoon.com/) で作ったモックを使ってスクリプトを実行できる。モックの定義は `mocks` ディレクトリにある。
+
+1. モックを起動する。EPGStation のモックは 3001 番ポート、Slack のモックは 3002 番ポートで待ち受ける。
+
+   ```bash
+   mise run mock
+   ```
+2. 別のターミナルで、モックを使ってスクリプトを実行する。`.env.mock` の設定を読み込み、Slack への投稿をモックに送る。
+
+   ```bash
+   mise run start:mock
+   ```
+
+モックが受け取ったリクエストは、モックを起動したターミナルに出力される。Slack に投稿したメッセージは、`/api/chat.postMessage` のリクエストの `body` に URL エンコードされた形式で出力される。
+
+EPGStation のモックは、次の録画ルールを返す。`exclude-rules.yaml` で除外していなければ、ルールID 2、4、5 が通知される。
+
+| ルールID | 状態 | 予約件数 | キーワード | 除外キーワード |
+| -------- | ---- | -------- | ---------- | -------------- |
+| 1        | 有効 | 3        | ニュース   | なし           |
+| 2        | 有効 | 0        | アニメA    | 再放送         |
+| 3        | 無効 | 0        | ドラマA    | なし           |
+| 4        | 有効 | 0        | なし       | なし           |
+| 5        | 有効 | 0        | ドラマB    | なし           |
+
+モックの内容は、Mockoon のデスクトップアプリで `mocks` ディレクトリの JSON ファイルを開いて変更する。

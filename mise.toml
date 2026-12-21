@@ -1,5 +1,7 @@
 [tools]
 bun = "1.4.4"
+# Mockoon CLI の実行に使う
+node = "26.15.1"
 
 [tasks.setup]
 description = "開発環境をセットアップする"
@@ -24,3 +26,11 @@ run = "bun install --frozen-lockfile"
 [tasks.start]
 description = "スクリプトを実行する"
 run = "bun run main.ts"
+
+[tasks.mock]
+description = "EPGStationとSlackのモックを起動する"
+run = "bun run mock"
+
+[tasks."start:mock"]
+description = "モックを使ってスクリプトを実行する"
+run = "bun --env-file=.env.mock run main.ts"

@@ -1,0 +1,109 @@
+{
+  "uuid": "77846067-eeb5-43a9-8c46-5c520417b4ac",
+  "lastMigration": 33,
+  "name": "EPGStation",
+  "endpointPrefix": "",
+  "latency": 0,
+  "port": 3001,
+  "hostname": "",
+  "folders": [],
+  "routes": [
+    {
+      "uuid": "38af22e1-6811-40eb-acdc-7bcf62cf65c2",
+      "type": "http",
+      "documentation": "予約ルールの一覧",
+      "method": "get",
+      "endpoint": "api/rules",
+      "responses": [
+        {
+          "uuid": "df48ca4e-05d6-4971-9132-c6b7bbb6a723",
+          "body": "{\n  \"rules\": [\n    {\n      \"id\": 1,\n      \"isTimeSpecification\": false,\n      \"searchOption\": {\n        \"keyword\": \"ニュース\",\n        \"keyCS\": false,\n        \"keyRegExp\": false,\n        \"name\": true,\n        \"description\": false,\n        \"extended\": false,\n        \"GR\": true,\n        \"BS\": true,\n        \"CS\": false,\n        \"SKY\": false\n      },\n      \"reserveOption\": {\n        \"enable\": true,\n        \"allowEndLack\": true,\n        \"avoidDuplicate\": false\n      },\n      \"reservesCnt\": 3\n    }\n  ],\n  \"total\": 5\n}",
+          "latency": 0,
+          "statusCode": 200,
+          "label": "limit=1 のときは1件だけ返す",
+          "headers": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [
+            {
+              "target": "query",
+              "modifier": "limit",
+              "value": "1",
+              "invert": false,
+              "operator": "equals"
+            }
+          ],
+          "rulesOperator": "OR",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": false,
+          "crudKey": "id",
+          "callbacks": []
+        },
+        {
+          "uuid": "9e47b0ea-5a4d-4601-96ed-94a387ab3cc3",
+          "body": "{\n  \"rules\": [\n    {\n      \"id\": 1,\n      \"isTimeSpecification\": false,\n      \"searchOption\": {\n        \"keyword\": \"ニュース\",\n        \"keyCS\": false,\n        \"keyRegExp\": false,\n        \"name\": true,\n        \"description\": false,\n        \"extended\": false,\n        \"GR\": true,\n        \"BS\": true,\n        \"CS\": false,\n        \"SKY\": false\n      },\n      \"reserveOption\": {\n        \"enable\": true,\n        \"allowEndLack\": true,\n        \"avoidDuplicate\": false\n      },\n      \"reservesCnt\": 3\n    },\n    {\n      \"id\": 2,\n      \"isTimeSpecification\": false,\n      \"searchOption\": {\n        \"keyword\": \"アニメA\",\n        \"ignoreKeyword\": \"再放送\",\n        \"keyCS\": false,\n        \"keyRegExp\": false,\n        \"name\": true,\n        \"description\": false,\n        \"extended\": false,\n        \"GR\": true,\n        \"BS\": true,\n        \"CS\": false,\n        \"SKY\": false\n      },\n      \"reserveOption\": {\n        \"enable\": true,\n        \"allowEndLack\": true,\n        \"avoidDuplicate\": false\n      },\n      \"reservesCnt\": 0\n    },\n    {\n      \"id\": 3,\n      \"isTimeSpecification\": false,\n      \"searchOption\": {\n        \"keyword\": \"ドラマA\",\n        \"keyCS\": false,\n        \"keyRegExp\": false,\n        \"name\": true,\n        \"description\": false,\n        \"extended\": false,\n        \"GR\": true,\n        \"BS\": true,\n        \"CS\": false,\n        \"SKY\": false\n      },\n      \"reserveOption\": {\n        \"enable\": false,\n        \"allowEndLack\": true,\n        \"avoidDuplicate\": false\n      },\n      \"reservesCnt\": 0\n    },\n    {\n      \"id\": 4,\n      \"isTimeSpecification\": false,\n      \"searchOption\": {\n        \"keyCS\": false,\n        \"keyRegExp\": false,\n        \"name\": true,\n        \"description\": false,\n        \"extended\": false,\n        \"GR\": true,\n        \"BS\": true,\n        \"CS\": false,\n        \"SKY\": false\n      },\n      \"reserveOption\": {\n        \"enable\": true,\n        \"allowEndLack\": true,\n        \"avoidDuplicate\": false\n      },\n      \"reservesCnt\": 0\n    },\n    {\n      \"id\": 5,\n      \"isTimeSpecification\": false,\n      \"searchOption\": {\n        \"keyword\": \"ドラマB\",\n        \"keyCS\": false,\n        \"keyRegExp\": false,\n        \"name\": true,\n        \"description\": false,\n        \"extended\": false,\n        \"GR\": true,\n        \"BS\": true,\n        \"CS\": false,\n        \"SKY\": false\n      },\n      \"reserveOption\": {\n        \"enable\": true,\n        \"allowEndLack\": true,\n        \"avoidDuplicate\": false\n      },\n      \"reservesCnt\": 0\n    }\n  ],\n  \"total\": 5\n}",
+          "latency": 0,
+          "statusCode": 200,
+          "label": "全件",
+          "headers": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [],
+          "rulesOperator": "OR",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": true,
+          "crudKey": "id",
+          "callbacks": []
+        }
+      ],
+      "responseMode": null,
+      "streamingMode": null,
+      "streamingInterval": 0
+    }
+  ],
+  "rootChildren": [
+    {
+      "type": "route",
+      "uuid": "38af22e1-6811-40eb-acdc-7bcf62cf65c2"
+    }
+  ],
+  "proxyMode": false,
+  "proxyHost": "",
+  "proxyRemovePrefix": false,
+  "tlsOptions": {
+    "enabled": false,
+    "type": "CERT",
+    "pfxPath": "",
+    "certPath": "",
+    "keyPath": "",
+    "caPath": "",
+    "passphrase": ""
+  },
+  "cors": true,
+  "headers": [
+    {
+      "key": "Content-Type",
+      "value": "application/json"
+    }
+  ],
+  "proxyReqHeaders": [],
+  "proxyResHeaders": [],
+  "data": [],
+  "callbacks": []
+}
