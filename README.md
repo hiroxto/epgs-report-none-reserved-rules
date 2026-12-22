@@ -66,14 +66,14 @@ EPGStation と Slack の代わりに、[Mockoon](https://mockoon.com/) で作っ
 
 1. モックを起動する。EPGStation のモックは 3001 番ポート、Slack のモックは 3002 番ポートで待ち受ける。
 
-   ```bash
-   mise run mock
-   ```
+    ```bash
+    mise run mock
+    ```
 2. 別のターミナルで、モックを使ってスクリプトを実行する。`.env.mock` の設定を読み込み、Slack への投稿をモックに送る。
 
-   ```bash
-   mise run start:mock
-   ```
+    ```bash
+    mise run start:mock
+    ```
 
 モックが受け取ったリクエストは、モックを起動したターミナルに出力される。Slack に投稿したメッセージは、`/api/chat.postMessage` のリクエストの `body` に URL エンコードされた形式で出力される。
 
